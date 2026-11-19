@@ -1,0 +1,94 @@
+:root {
+  --nv: #15202B;
+  --nv2: #1F2E3C;
+  --cr: #F3EEE6;
+  --cr2: #E9E1D4;
+  --br: #FBF8F3;
+  --cu: #94532A;
+  --cul: #D69A6C;
+  --cub: #A35F33;
+  --tx: #36424E;
+  --txd: #C9D2DA;
+  --mu: #6B7580;
+}
+
+body { font-family: 'DM Sans', Arial, sans-serif; color: #36424E; }
+
+.slide {
+  padding: 112px 128px 160px;
+  background: #F3EEE6;
+  display: flex;
+  flex-direction: column;
+  gap: 36px;
+  box-sizing: border-box;
+  counter-increment: page;
+}
+
+/* variantes de fundo */
+.slide.dk { background: #15202B; color: #C9D2DA; }
+.slide.cu { background: #A35F33; color: #FBF4EA; }
+.slide.alt { background: #E9E1D4; }
+
+/* cabeçalho */
+.head { display: flex; flex-direction: column; gap: 12px; }
+.eb { font-size: 24px; font-weight: 700; letter-spacing: 3px; text-transform: uppercase; color: #94532A; }
+.t { font-family: 'Cormorant Garamond', Georgia, serif; font-weight: 600; font-size: 64px; line-height: 1.05; color: #15202B; }
+.disp { font-family: 'Cormorant Garamond', Georgia, serif; font-weight: 600; font-size: 112px; line-height: 1; color: #F3EEE6; }
+.stmt { font-family: 'Cormorant Garamond', Georgia, serif; font-weight: 600; font-size: 64px; line-height: 1.12; color: #15202B; }
+.lead { font-size: 30px; line-height: 1.4; color: #36424E; }
+.tx { font-size: 24px; line-height: 1.42; color: #36424E; }
+.ct { font-family: 'Cormorant Garamond', Georgia, serif; font-weight: 700; font-size: 34px; line-height: 1.1; color: #15202B; }
+.n { font-family: 'Cormorant Garamond', Georgia, serif; font-weight: 700; font-size: 44px; line-height: 1; color: #94532A; }
+.big { font-family: 'Cormorant Garamond', Georgia, serif; font-weight: 700; font-size: 112px; line-height: 1; color: #94532A; }
+.lbl { font-size: 24px; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; color: #94532A; }
+.note { font-size: 24px; line-height: 1.4; color: #6B7580; font-style: italic; }
+
+.dk .eb, .dk .lbl { color: #D69A6C; }
+.dk .t, .dk .stmt, .dk .ct { color: #F3EEE6; }
+.dk .lead, .dk .tx { color: #C9D2DA; }
+.dk .n, .dk .big { color: #D69A6C; }
+.dk .note { color: #A9B4BE; }
+.cu .eb, .cu .lbl, .cu .t, .cu .stmt, .cu .lead, .cu .tx, .cu .ct, .cu .n { color: #FBF4EA; }
+.cu .note { color: #F6E4D2; }
+
+/* rodapé */
+.foot { position: absolute; left: 128px; bottom: 64px; width: 1664px; display: flex; justify-content: space-between; border-top: 1px solid #CDBFAA; padding-top: 16px; box-sizing: border-box; }
+.foot .fl { font-size: 24px; color: #6B7580; }
+.dk .foot { border-top: 1px solid #34465A; }
+.dk .foot .fl { color: #A9B4BE; }
+.cu .foot { border-top: 1px solid #C98A5E; }
+.cu .foot .fl { color: #F6E4D2; }
+.pg::after { content: counter(page); }
+
+/* blocos */
+.row { display: flex; gap: 24px; }
+.col { display: flex; flex-direction: column; gap: 16px; }
+.grid { display: grid; gap: 24px; }
+.card { background: #FBF8F3; border-radius: 4px; padding: 28px 32px; display: flex; flex-direction: column; gap: 10px; box-sizing: border-box; border-top: 4px solid #A35F33; }
+.alt .card { background: #F3EEE6; }
+.dk .card { background: #1F2E3C; border-top: 4px solid #D69A6C; }
+.card.plain { border-top: none; }
+.box { border: 3px solid #A35F33; padding: 32px 40px; box-sizing: border-box; }
+.dk .box { border: 3px solid #D69A6C; }
+.pill { font-size: 24px; font-weight: 700; color: #FBF4EA; background: #A35F33; padding: 6px 18px; border-radius: 999px; align-self: flex-start; }
+.pill.nv { background: #15202B; color: #F3EEE6; }
+.pill.ln { background: #E9E1D4; color: #15202B; }
+.rule { height: 3px; width: 120px; background: #A35F33; }
+.dk .rule { background: #D69A6C; }
+
+/* item: rótulo + texto em linha */
+.it { font-size: 24px; line-height: 1.42; color: #36424E; }
+.dk .it { color: #C9D2DA; }
+.it b { color: #15202B; }
+.dk .it b { color: #F3EEE6; }
+
+/* tabelas */
+.tbl { width: 100%; font-size: 24px; color: #36424E; }
+.tbl tr.hd { background: #15202B; color: #F3EEE6; }
+.tbl tr.zb { background: #E9E1D4; }
+
+/* movimento na chegada */
+.on .rise { animation: rise 600ms cubic-bezier(.2,.7,.2,1) both; animation-delay: calc(var(--i, 0) * 80ms); }
+@keyframes rise { from { opacity: 0; transform: translateY(24px); } }
+.on .fade { animation: fadein 700ms ease both; animation-delay: calc(var(--i, 0) * 80ms); }
+@keyframes fadein { from { opacity: 0; } }

@@ -1,0 +1,24 @@
+{
+  "v": 5,
+  "createdOnFiles": {"v": 1, "at": "2026-11-19T12:10:00Z"},
+  "lists": "css",
+  "format": {"v": 1, "shared": ["project/deck.css"]},
+  "title": "Ketel One · Ecossistema Inteligente de PDV — Planejamento 75LAB",
+  "cover": "cover",
+  "order": ["cover", "agenda", "desafio", "aviso", "briefing1", "briefing2", "comunicacao", "publicos", "criticas", "criticas2", "importantes", "marca", "ativos", "mercado", "concorrencia", "involves", "shopper", "jornada", "tendencias", "insights", "tensoes", "oportunidade", "hmw", "estrategia", "pilares", "territorios1", "territorios2", "hero", "scale", "design", "tecnologia", "rastreio", "app", "responsavel", "camadas", "entregaveis", "priorizacao", "kpis", "riscos", "roadmap", "recomendacao", "sintese", "fontes1", "fontes2"],
+  "sections": {
+    "s1": {"description": "Abertura e leitura do desafio proposto pela 75LAB.", "start": "cover"},
+    "s2": {"description": "Decupagem do briefing, objetivos, públicos e o que precisamos descobrir.", "start": "briefing1"},
+    "s3": {"description": "Contexto de marca, mercado, concorrência, shopper e tendências.", "start": "marca"},
+    "s4": {"description": "Insights, tensões, oportunidade e estratégia central.", "start": "insights"},
+    "s5": {"description": "Pilares e territórios conceituais.", "start": "pilares"},
+    "s6": {"description": "Ecossistema de soluções, produção, tecnologia e operação de campo.", "start": "hero"},
+    "s7": {"description": "Entregáveis, KPIs, riscos, roadmap e recomendação.", "start": "entregaveis"},
+    "s8": {"description": "Síntese, próximo passo e fontes.", "start": "sintese"}
+  },
+  "faces": {
+    "cormorant-garamond": {"family": "Cormorant Garamond", "href": "https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&display=swap"},
+    "dm-sans": {"family": "DM Sans", "href": "https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&display=swap"}
+  },
+  "designSystems": []
+}
