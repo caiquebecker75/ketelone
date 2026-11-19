@@ -11,18 +11,8 @@ RAIZ = pathlib.Path(__file__).resolve().parent.parent
 PROJ = RAIZ / "fonte" / "telas"
 deck = json.loads((PROJ / "deck.json").read_text(encoding="utf-8"))
 
-# capítulo de cada tela, a partir das seções do deck
-inicio = {v["start"]: v["description"] for v in deck["sections"].values()}
-NOMES = {
-    "cover": "Abertura",
-    "briefing1": "Briefing e lacunas",
-    "marca": "Contexto",
-    "insights": "Insights e estratégia",
-    "pilares": "Pilares e territórios",
-    "hero": "Solução e tecnologia",
-    "entregaveis": "Entrega e controle",
-    "sintese": "Síntese e fontes",
-}
+# capítulo de cada tela, a partir das seções do deck ("Nome: descrição")
+NOMES = {v["start"]: v["description"].split(":", 1)[0] for v in deck["sections"].values()}
 
 telas, cap = [], "Abertura"
 for i, sid in enumerate(deck["order"], 1):
@@ -42,7 +32,7 @@ for i, sid in enumerate(deck["order"], 1):
 
 # estilos das telas: animações só na tela ativa
 css = (PROJ / "deck.css").read_text(encoding="utf-8")
-css = css.replace("\n.rise {", "\n.on .rise {").replace("\n.fade {", "\n.on .fade {")
+css = re.sub(r"\n\.(rise|fade|spin|up) \{", r"\n.on .\1 {", css)
 css = css.replace("section {", ".slide {").replace("section.", ".slide.")
 (RAIZ / "assets" / "css" / "telas.css").write_text(css, encoding="utf-8")
 

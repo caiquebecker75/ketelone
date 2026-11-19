@@ -6,22 +6,28 @@ Apresentação HTML do **planejamento estratégico** da 75LAB para Diageo / Kete
 
 Esta é a versão de planejamento: traz o texto completo do documento “Planejamento Estratégico 75LAB · Ketel One” (pesquisa de 18/11/2026), da leitura do desafio às fontes.
 
-## Narrativa: 44 telas
+## KV: “A coquetelaria encontra o varejo”
 
-| Telas | Capítulo | Conteúdo |
-| --- | --- | --- |
-| 1–4 | Abertura | Capa, agenda, leitura do desafio, ponto de partida (iniciativa proativa) |
-| 5–11 | Briefing e lacunas | Decupagem, objetivo de comunicação, públicos, perguntas críticas e importantes, hipóteses |
-| 12–19 | Contexto | Marca e ativos, mercado, concorrência, ferramentas de campo, shopper, jornada |
-| 20–24 | Insights e estratégia | Oito insights, tensões, oportunidade, “Como podemos…”, estratégia central |
-| 25–27 | Pilares e territórios | Cinco pilares, quatro territórios e o caminho recomendado |
-| 28–35 | Solução e tecnologia | Hero, Support, Scale, clusters, design e produção, tecnologia, rastreio, app, privacidade, camadas |
-| 36–41 | Entrega e controle | Entregáveis, priorização, KPIs, riscos, roadmap, recomendação |
-| 42–44 | Síntese e fontes | Síntese, próximo passo e as 15 fontes |
+Linguagem própria da 75LAB, inspirada em códigos de Ketel One (sem usar a fonte ou peças da marca):
+preto-oliva, creme, cítrico, pêssego e o cobre do alambique; Instrument Serif nos títulos e Instrument Sans no texto;
+rodela cítrica como assinatura, alambique em traço, bolhas e molduras em arco. A agenda é uma “carta” e cada capítulo abre como uma “receita”, com os slides listados como ingredientes.
+
+## Narrativa: 52 telas
+
+| Telas | Capítulo |
+| --- | --- |
+| 1–4 | Abertura: capa, carta, leitura do desafio, ponto de partida |
+| 5–12 | Briefing e lacunas |
+| 13–21 | Contexto |
+| 22–27 | Insights e estratégia |
+| 28–31 | Pilares e territórios |
+| 32–40 | Solução e tecnologia |
+| 41–47 | Entrega e controle |
+| 48–52 | Síntese, fontes e próximo passo |
 
 ## Arquitetura
 
-HTML, CSS e JavaScript puros (só Google Fonts: Cormorant Garamond e DM Sans).
+HTML, CSS e JavaScript puros (só Google Fonts: Instrument Serif e Instrument Sans).
 
 ```
 index.html             gerado por fonte/build.py
@@ -39,7 +45,8 @@ fonte/build.py         monta o site
 ## Como editar
 
 1. Edite a tela em `fonte/telas/slides/<id>.html` (ou os estilos em `fonte/telas/deck.css`).
-2. Rode `python3 fonte/build.py`.
+   Capa, carta, aberturas de capítulo, destaques e encerramento são gerados por `fonte/kv.py`: edite lá.
+2. Rode `python3 fonte/kv.py && python3 fonte/build.py`.
 
 ## Pendências (do próprio planejamento)
 
