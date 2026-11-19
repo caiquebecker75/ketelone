@@ -38,19 +38,34 @@ def rodela(x, y, d, tipo="li", cls="orn spin", i=0):
             f'<circle cx="100" cy="100" r="8" fill="{miolo}"/></svg>')
 
 def alambique(x, y, w, cor="#23221A", cls="orn fade", i=0):
+    """Taça de spritz com rodela cítrica, gelo e canudo (traço)."""
     h = round(w * 560 / 400)
+    gomos = "".join(
+        f'<line x1="292" y1="96" x2="{292 + 40 * math.cos(math.radians(a)):.1f}" y2="{96 + 40 * math.sin(math.radians(a)):.1f}"/>'
+        for a in range(0, 360, 45))
     return (f'<svg class="{cls}" style="left:{x}px; top:{y}px; width:{w}px; height:{h}px; --i:{i};" width="{w}" height="{h}" '
-            f'viewBox="0 0 400 560" aria-label="Alambique de cobre em traço (ornamento)">'
-            f'<g fill="none" stroke="{cor}" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">'
-            '<path d="M30 540H370"/><path d="M70 500H270"/><path d="M95 540V500M245 540V500"/>'
-            '<path d="M95 500C55 470 50 360 110 320C140 300 200 300 230 320C290 360 285 470 245 500Z"/>'
-            '<path d="M70 420H270" stroke-dasharray="2 14"/>'
-            '<path d="M140 312C138 262 202 262 200 312"/>'
-            '<path d="M170 266C170 236 170 214 174 198C182 120 262 92 322 150L352 196"/>'
-            '<rect x="328" y="196" width="52" height="214" rx="12"/>'
-            '<path d="M330 238L378 254M330 278L378 294M330 318L378 334M330 358L378 374"/>'
-            '<path d="M354 410V446"/></g>'
-            f'<circle cx="354" cy="466" r="7" fill="{cor}"/></svg>')
+            f'viewBox="0 0 400 560" aria-label="Taça de coquetel com rodela cítrica (ornamento)">'
+            f'<g fill="none" stroke="{cor}" stroke-width="6" stroke-linecap="round" stroke-linejoin="round">'
+            # canudo
+            '<path d="M150 20L196 300"/>'
+            # taça
+            '<path d="M104 110C96 250 140 330 200 334C260 330 304 250 296 110"/>'
+            '<path d="M104 110H296"/>'
+            # bebida
+            '<path d="M106 170C150 158 250 182 294 170" stroke-width="4"/>'
+            # gelo
+            '<rect x="138" y="196" width="56" height="56" rx="10" transform="rotate(-12 166 224)" stroke-width="4"/>'
+            '<rect x="204" y="214" width="50" height="50" rx="10" transform="rotate(14 229 239)" stroke-width="4"/>'
+            # haste e base
+            '<path d="M200 334V478"/><path d="M126 500C160 478 240 478 274 500Z"/>'
+            '</g>'
+            # bolhas na bebida
+            f'<g fill="{cor}"><circle cx="262" cy="206" r="5"/><circle cx="250" cy="282" r="4"/><circle cx="150" cy="276" r="4"/><circle cx="276" cy="244" r="3"/></g>'
+            # rodela cítrica na borda
+            f'<g fill="none" stroke="{cor}" stroke-width="5"><circle cx="292" cy="96" r="48"/><circle cx="292" cy="96" r="40" stroke-width="3"/></g>'
+            f'<g stroke="{cor}" stroke-width="3" stroke-linecap="round">{gomos}</g>'
+            f'<circle cx="292" cy="96" r="5" fill="{cor}"/>'
+            '</svg>')
 
 def bolhas(x, y, w, cor="#DCD37E", cls="orn up", i=0):
     h = round(w * 1.4)
@@ -107,7 +122,7 @@ salvar("cover", f'''
 <div class="row fade" style="--i:3; gap:12px; align-items:center;"><p class="pill ln">Estratégia</p><p class="tx" style="color:#DCD37E;">→</p><p class="pill ln">Design</p><p class="tx" style="color:#DCD37E;">→</p><p class="pill ln">Produção / Execução</p></div>
 <p class="tx fade" style="--i:4; font-weight:600; color:#DCD37E;">75LAB · Novembro 2026</p>
 <p class="note fade" style="--i:5; width:860px;">Pesquisa em 18 de novembro de 2026. Documento de planejamento baseado no briefing informado e em fontes públicas. Hipóteses, capacidades tecnológicas e dados de negócio devem ser validados com a 75LAB e a Diageo.</p>
-<aside>Abertura. Este é um documento de planejamento: uma proposta proativa da 75LAB para a Diageo, usando Ketel One como caso. O KV desta apresentação nasce do território recomendado, “A coquetelaria encontra o varejo”: o cobre do alambique, a rodela cítrica da guarnição e as bolhas do serviço.</aside>
+<aside>Abertura. Este é um documento de planejamento: uma proposta proativa da 75LAB para a Diageo, usando Ketel One como caso. O KV desta apresentação nasce do território recomendado, “A coquetelaria encontra o varejo”: a taça de coquetel, a rodela cítrica da guarnição e as bolhas do serviço.</aside>
 </section>''')
 
 # ---------- carta (agenda) ----------

@@ -10,7 +10,7 @@ Esta é a versão de planejamento: traz o texto completo do documento “Planeja
 
 Linguagem própria da 75LAB, inspirada em códigos de Ketel One (sem usar a fonte ou peças da marca):
 preto-oliva, creme, cítrico, pêssego e o cobre do alambique; Instrument Serif nos títulos e Instrument Sans no texto;
-rodela cítrica como assinatura, alambique em traço, bolhas e molduras em arco. A agenda é uma “carta” e cada capítulo abre como uma “receita”, com os slides listados como ingredientes.
+rodela cítrica como assinatura, taça de coquetel em traço, bolhas e molduras em arco. A agenda é uma “carta” e cada capítulo abre como uma “receita”, com os slides listados como ingredientes.
 
 ## Narrativa: 52 telas
 
