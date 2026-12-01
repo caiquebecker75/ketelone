@@ -103,16 +103,16 @@ def tela_peca(sid, cod, nome, cluster, frase, hero, dets, specs, fundo=""):
 tela_peca("bot_p01", "P01", "Display Garrafa", "Hero · cluster A",
           "Ilha dupla face: a garrafa inteira vazada vira vitrine dos dois lados, as prateleiras aramadas atravessam o painel, o LED no meio da borda desenha a peça e o logo é letra-caixa em relevo.",
           "p01_hero.jpg", [("p01_d1.jpg", "Verso: a mesma vitrine do outro lado"), ("p01_d2.jpg", "LED na borda e aramado na garrafa vazada")],
-          [("Medidas", "55,5 × 223 × 46 cm"), ("Capacidade", "48 garrafas · 3 níveis × 4 frentes × 2 faces"),
-           ("Estrutura", "metalon + PS 3 mm, 11 cm"), ("Prateleiras", "aramado epóxi oliva com aba e porta-preço"),
+          [("Medidas", "62 × 206 × 44 cm"), ("Capacidade", "48 garrafas · 3 níveis × 4 frentes × 2 faces"),
+           ("Estrutura", "metalon 30 × 30 + PS 3 mm"), ("Prateleiras", "aramado epóxi oliva com aba e porta-preço"),
            ("Luz", "fita de LED no meio da borda"),
-           ("Base", "frase, jardim e guirlanda em faca"), ("Comunicação", "UV com trepadeiras botânicas")])
+           ("Base", "frase, jardim artificial e facas"), ("Comunicação", "UV com trepadeiras botânicas")])
 tela_peca("bot_p02", "P02", "Display Garrafa · versão maior", "Hero · cluster A",
           "O mesmo racional, maior: a garrafa à direita com 5 frentes e, ao lado, uma coluna que apresenta os três sabores, cada um com o seu spritz.",
           "p02_hero.jpg", [("p02_d1.jpg", "Verso espelhado: a coluna troca de lado"), ("p02_d2.jpg", "Coluna dos sabores com drink e descrição")],
           [("Medidas", "109 × 223 × 46 cm"), ("Capacidade", "60 garrafas · 3 níveis × 5 frentes × 2 faces"),
-           ("Estrutura", "metalon + PS, igual ao P01"), ("Comunicação", "drinks dos 3 sabores + descrição de cada um"),
-           ("Luz", "fita de LED no meio da borda"), ("Base", "frase, jardim e guirlanda em faca")], "alt")
+           ("Estrutura", "metalon + PS 3 mm, 11 cm"), ("Comunicação", "drinks dos 3 sabores + descrição de cada um"),
+           ("Luz", "fita de LED no meio da borda"), ("Base", "oliva com a frase e jardim artificial")], "alt")
 tela_peca("bot_p03", "P03", "Display de chão em polionda", "Support · cluster B",
           "O mais barato e o mais florido: o logo livre dentro da coroa floral em faca especial, a frase na base e uma bandeja por sabor.",
           "p03_hero.jpg", [("p03_d1.jpg", "Vista 3/4 direita"), ("p03_d2.jpg", "Coroa floral com o logo")],
@@ -120,16 +120,16 @@ tela_peca("bot_p03", "P03", "Display de chão em polionda", "Support · cluster 
            ("Material", "polionda 4 mm reforçada (bandeja dupla, base em colmeia)"), ("Segurança", "barreira de PET cristal em cada bandeja"),
            ("Montagem", "encaixe + rebites plásticos"), ("Faca especial", "testeira e laterais de folhas")])
 tela_peca("bot_p04", "P04", "Glorifier de balcão", "Support · cluster C",
-          "No racional do glorifier do Camila Cocktail, adaptado: uma chapa de PS calandrada que é base e fundo, as três garrafas sobre discos de luz e uma coroa botânica em faca com o logo.",
+          "No racional do glorifier do Camila Cocktail, adaptado: uma chapa de PS calandrada que é base e fundo, as três garrafas sobre discos de luz e o fundo baixo, só com o logo.",
           "p04_hero.jpg", [("p04_d1.jpg", "Vista frontal"), ("p04_d2.jpg", "Discos de luz sob cada garrafa e camadas botânicas")],
-          [("Medidas", "54 × 73 × 24 cm (coroa com 58 cm)"), ("Capacidade", "3 garrafas (1 por sabor)"),
+          [("Medidas", "54 × 58,5 × 24 cm"), ("Capacidade", "3 garrafas (1 por sabor)"),
            ("Estrutura", "PS 3 mm calandrado + laterais"), ("Luz", "discos de acrílico leitoso com LED e aro dourado"),
-           ("Faca especial", "coroa botânica + flores e frutas em camadas"), ("Frase", "na frente da base")], "alt")
+           ("Faca especial", "flores e frutas em camadas de PS"), ("Frase", "na frente da base")], "alt")
 tela_peca("bot_p05", "P05", "Kit gôndola · faixa + stoppers", "Scale · cluster C",
-          "No formato do Cepera: uma faixa alta no bloco com a marca e a frase no centro e, nas pontas, stoppers-medalhão com a garrafa-herói de cada sabor.",
+          "No formato do Cepera: uma faixa alta no bloco com a marca e a frase no centro e, nas pontas, stoppers com a garrafa-herói de cada sabor em faca, que avançam pouco no corredor.",
           "p05_hero.jpg", [("p05_d1.jpg", "Vista frontal do bloco"), ("p05_d2.jpg", "Stopper garrafa-herói (dupla face)")],
           [("Módulo", "gôndola de 100 cm, bloco de 3 prateleiras"), ("Faixa", "100 × 14 cm em PS, na prateleira do meio"),
-           ("Stoppers", "31 × 41 cm em PS 3 mm, dupla face com verso desespelhado"), ("Fixação", "garra de PET na faixa"),
+           ("Stoppers", "garrafa em faca, 9,6 × 37,5 cm, PS 3 mm dupla face"), ("Fixação", "garra de PET na faixa"),
            ("Réguas", "uma cor por sabor nas outras prateleiras"), ("Produtos", "Grapefruit & Rose e Peach & Orange Blossom nos stoppers")])
 
 # produto e verificação
