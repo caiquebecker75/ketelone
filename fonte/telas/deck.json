@@ -54,6 +54,16 @@
     "app",
     "responsavel",
     "camadas",
+    "capb",
+    "bot_conceito",
+    "bot_linguagem",
+    "bot_enxoval",
+    "bot_p01",
+    "bot_p02",
+    "bot_p03",
+    "bot_p04",
+    "bot_p05",
+    "bot_produto",
     "cap7",
     "entregaveis",
     "priorizacao",
@@ -93,10 +103,14 @@
       "start": "cap6"
     },
     "s7": {
+      "description": "Criação · Ketel One Botanical: Conceito, linguagem e o enxoval em 3D: cinco peças para três tamanhos de loja.",
+      "start": "capb"
+    },
+    "s8": {
       "description": "Entrega e controle: Entregáveis, KPIs, riscos, roadmap e recomendação.",
       "start": "cap7"
     },
-    "s8": {
+    "s9": {
       "description": "Síntese e fontes: Síntese, próximo passo e referências.",
       "start": "cap8"
     }

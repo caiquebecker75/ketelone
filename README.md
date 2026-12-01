@@ -12,7 +12,11 @@ Linguagem própria da 75LAB, inspirada em códigos de Ketel One (sem usar a font
 preto-oliva, creme, cítrico, pêssego e o cobre do alambique; Instrument Serif nos títulos e Instrument Sans no texto;
 rodela cítrica como assinatura, taça de coquetel em traço, bolhas e molduras em arco. A agenda é uma “carta” e cada capítulo abre como uma “receita”, com os slides listados como ingredientes.
 
-## Narrativa: 52 telas
+## Criação · Ketel One Botanical (dez/2026)
+
+Capítulo novo, entre Solução e Entrega: conceito “Um jardim de frescor no meio do corredor”, linguagem (garrafa como arquitetura, jardim vertical artificial, ilustrações da embalagem em faca especial) e o enxoval em 3D: P01 Display Garrafa-Jardim, P02 Ilha Garrafa Botânica, P03 Display de chão em papelão, P04 Balcão Portal Botânico e P05 Kit Gôndola. Telas geradas por `fonte/botanical.py`; imagens em `assets/img/botanical/` (prévias de render a 128 amostras).
+
+## Narrativa
 
 | Telas | Capítulo |
 | --- | --- |
@@ -46,7 +50,7 @@ fonte/build.py         monta o site
 
 1. Edite a tela em `fonte/telas/slides/<id>.html` (ou os estilos em `fonte/telas/deck.css`).
    Capa, carta, aberturas de capítulo, destaques e encerramento são gerados por `fonte/kv.py`: edite lá.
-2. Rode `python3 fonte/kv.py && python3 fonte/build.py`.
+2. Rode `python3 fonte/botanical.py && python3 fonte/kv.py && python3 fonte/build.py`.
 
 ## Pendências (do próprio planejamento)
 

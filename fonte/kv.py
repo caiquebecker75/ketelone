@@ -96,6 +96,8 @@ CAP = [
      ["pilares", "territorios1", "territorios2"]),
     ("cap6", "Solução e tecnologia", "Hero, Support, Scale, produção, tecnologia e campo.", "cu",
      ["hero", "scale", "design", "tecnologia", "rastreio", "app", "responsavel", "camadas"]),
+    ("capb", "Criação · Ketel One Botanical", "Conceito, linguagem e o enxoval em 3D: cinco peças para três tamanhos de loja.", "pe",
+     ["bot_conceito", "bot_linguagem", "bot_enxoval", "bot_p01", "bot_p02", "bot_p03", "bot_p04", "bot_p05", "bot_produto"]),
     ("cap7", "Entrega e controle", "Entregáveis, KPIs, riscos, roadmap e recomendação.", "dk",
      ["entregaveis", "priorizacao", "kpis", "riscos", "roadmap", "recomendacao"]),
     ("cap8", "Síntese e fontes", "Síntese, próximo passo e referências.", "pe",
@@ -133,13 +135,13 @@ for k, (cid, nome, desc, fundo, ids) in enumerate(CAP, 1):
     itens.append(f'<div class="rise" style="--i:{k - 1}; display:flex; flex-direction:column; gap:6px; padding:16px 0; border-bottom:1.5px dashed #C9BE9F;">'
                  f'<div class="mi" style="padding:0; border:none;"><p class="n">{k:02d}</p><p class="ct">{nome}</p><div class="dots"></div><p class="pp">p. {a}–{b}</p></div>'
                  f'<p class="tx" style="padding-left:82px; color:#6E6A58;">{desc}</p></div>')
-col1 = "".join(itens[:4]); col2 = "".join(itens[4:])
+col1 = "".join(itens[:5]); col2 = "".join(itens[5:])
 salvar("agenda", f'''
 <section id="agenda">
 {rodela(1640, -90, 300, "li", "orn spin")}
 <div class="head">
 <p class="eb">Agenda · a carta</p>
-<h2 class="t">Oito capítulos, <i>servidos em ordem</i></h2>
+<h2 class="t">Nove capítulos, <i>servidos em ordem</i></h2>
 </div>
 <div class="row" style="gap:80px;">
 <div class="col" style="flex:1; gap:0;">{col1}</div>

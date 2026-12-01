@@ -1,0 +1,153 @@
+#!/usr/bin/env python3
+"""Capítulo de criação: Ketel One Botanical — enxoval de PDV em 3D (DIA001, dez/2026).
+Gera as telas em fonte/telas/slides/bot_*.html. Rode antes de kv.py e build.py:
+python3 fonte/botanical.py && python3 fonte/kv.py && python3 fonte/build.py"""
+import pathlib
+
+RAIZ = pathlib.Path(__file__).resolve().parent.parent
+S = RAIZ / "fonte" / "telas" / "slides"
+IMG = "assets/img/botanical/"
+FOOT = '<div class="foot"><p class="fl">75LAB · Diageo • Ketel One · Criação</p><p class="fl pg"></p></div>'
+CREME, OLIVA, LIMA = "#F3EBDC", "#5C6A2E", "#DCD37E"
+
+
+def salvar(sid, html):
+    (S / f"{sid}.html").write_text(html.strip() + "\n", encoding="utf-8")
+
+
+def img(nome, estilo, alt, cls="rise", i=0):
+    return f'<img class="{cls}" src="{IMG}{nome}" alt="{alt}" style="--i:{i}; display:block; object-fit:cover; border-radius:20px; {estilo}">'
+
+
+TELAS = []
+
+# 1 · conceito
+salvar("bot_conceito", f'''
+<section id="bot_conceito" class="dk" style="justify-content:center;">
+{img("conceito_trio.jpg", "position:absolute; right:0; top:0; width:820px; height:1080px; border-radius:0; object-position:center;", "As três garrafas Ketel One Botanical", "fade", 1)}
+<p class="eb fade">Criação · conceito</p>
+<h2 class="disp fade" style="--i:1; width:980px; font-size:108px;">Um <i>jardim de frescor</i> no meio do corredor</h2>
+<p class="lead fade" style="--i:2; width:960px; color:#F5F1E7;">Para demonstrar o sistema, escolhemos a linha Ketel One Botanical: três sabores, botânicos reais e um território visual que já mora na garrafa. O PDV deixa de ser prateleira e vira jardim.</p>
+<div class="rule fade" style="--i:3;"></div>
+<div class="col fade" style="--i:4; gap:6px;">
+<p class="lbl">KETEL ONE BOTANICAL</p>
+<p class="stmt" style="font-size:54px; width:980px;">O frescor em sua <i>melhor expressão.</i></p>
+<p class="tx" style="width:900px;">Destilada com botânicos naturais e infundida com essências de frutas.</p>
+<p class="lbl" style="margin-top:8px;">FRESCA • VIBRANTE • SURPREENDENTE</p>
+</div>
+{FOOT}
+</section>''')
+
+# 2 · linguagem
+salvar("bot_linguagem", f'''
+<section id="bot_linguagem">
+<div class="head">
+<p class="eb">Criação · linguagem</p>
+<h2 class="t">Três ideias que viram <i>construção</i></h2>
+</div>
+<div class="row" style="gap:28px;">
+<div class="card rise" style="--i:0; flex:1; padding:0; overflow:hidden; gap:0;">
+{img("ling_garrafa.jpg", "width:100%; height:430px; border-radius:0;", "A garrafa como arquitetura")}
+<div style="padding:24px 28px;"><p class="lbl">01 · A garrafa como arquitetura</p><p class="tx">A silhueta real da garrafa vira janela, estante e ilha. O shopper reconhece a marca antes de ler.</p></div></div>
+<div class="card rise" style="--i:1; flex:1; padding:0; overflow:hidden; gap:0;">
+{img("ling_jardim.jpg", "width:100%; height:430px; border-radius:0;", "Jardim vertical artificial")}
+<div style="padding:24px 28px;"><p class="lbl">02 · O jardim que invade a peça</p><p class="tx">Folhagem artificial de jardim vertical (buxinho, eucalipto, hera) com flores de laranjeira e rosas: durável e sem manutenção.</p></div></div>
+<div class="card rise" style="--i:2; flex:1; padding:0; overflow:hidden; gap:0;">
+{img("ling_faca.jpg", "width:100%; height:430px; border-radius:0;", "Ilustrações em faca especial")}
+<div style="padding:24px 28px;"><p class="lbl">03 · A embalagem em faca especial</p><p class="tx">As ilustrações do rótulo (pêssego, toranja, pepino, rosas e hortelã) saem do papel em recortes de PS e papelão.</p></div></div>
+</div>
+{FOOT}
+</section>''')
+
+# 3 · enxoval por cluster
+PEC = [("P01", "Display Garrafa-Jardim", "A · Estratégico", "MDF laqueado, LED neon, lightbox, jardim e facas em PS", "p01_capa.jpg"),
+       ("P02", "Ilha Garrafa Botânica", "A · Estratégico", "Ilha dupla face, 3 colunas por sabor, PS calandrado", "p02_capa.jpg"),
+       ("P03", "Display de chão em papelão", "B · Intermediário", "Papelão/polionda impresso, testeira em arco botânico", "p03_capa.jpg"),
+       ("P04", "Balcão Portal Botânico", "C · Compacto", "Papelão rígido, 3 garrafas, porta-receitas com QR", "p04_capa.jpg"),
+       ("P05", "Kit Gôndola Botânica", "C · Compacto", "Testeira jardim, réguas em faca, stopper, wobbler, colarinho", "p05_capa.jpg")]
+cards = "".join(
+    f'<div class="card rise" style="--i:{k}; flex:1; padding:0; overflow:hidden; gap:0;">'
+    f'{img(f, "width:100%; height:470px; border-radius:0; object-fit:contain; background:#EDE7D8;", n)}'
+    f'<div style="padding:20px 22px; display:flex; flex-direction:column; gap:6px;"><p class="lbl" style="font-size:18px;">{c} · {cl}</p>'
+    f'<p class="ct" style="font-family:\'Instrument Serif\',serif; font-size:34px; line-height:1.05; color:#23221A;">{n}</p><p class="tx" style="font-size:19px; line-height:1.35;">{m}</p></div></div>'
+    for k, (c, n, cl, m, f) in enumerate(PEC))
+salvar("bot_enxoval", f'''
+<section id="bot_enxoval" class="alt">
+<div class="head">
+<p class="eb">Criação · enxoval</p>
+<h2 class="t">Cinco peças, uma linguagem, <i>três tamanhos de loja</i></h2>
+</div>
+<div class="row" style="gap:18px;">{cards}</div>
+{FOOT}
+</section>''')
+
+
+def tela_peca(sid, cod, nome, cluster, frase, hero, dets, specs, fundo=""):
+    det = "".join(img(d, "width:100%; height:250px;", alt, "rise", k + 2) for k, (d, alt) in enumerate(dets))
+    sp = "".join(f'<p class="it"><b>{a}</b> — {b}</p>' for a, b in specs)
+    salvar(sid, f'''
+<section id="{sid}" class="{fundo}">
+{img(hero, "position:absolute; left:0; top:0; width:760px; height:1080px; border-radius:0; object-fit:contain;", nome, "fade", 0)}
+<div class="col" style="position:absolute; left:830px; top:96px; width:960px; gap:18px;">
+<p class="eb">{cod} · {cluster}</p>
+<h2 class="t" style="font-size:66px;">{nome}</h2>
+<p class="lead" style="font-size:28px; width:940px;">{frase}</p>
+<div class="grid" style="grid-template-columns:repeat({len(dets)}, 1fr); gap:16px;">{det}</div>
+<div class="grid" style="grid-template-columns:1fr 1fr; gap:6px 28px;">{sp}</div>
+</div>
+{FOOT.replace('class="foot"', 'class="foot" style="left:830px; width:962px;"')}
+</section>''')
+
+
+tela_peca("bot_p01", "P01", "Display Garrafa-Jardim", "Hero · cluster A",
+          "A garrafa vira vitrine: a silhueta real da Ketel One é recortada no painel, contornada por LED neon e abastecida por sabor. O jardim brota do ombro da garrafa.",
+          "p01_hero.jpg", [("p01_d1.jpg", "Janela-garrafa com prateleiras por sabor"), ("p01_d2.jpg", "Tampa em relevo e contorno com LED neon"), ("p01_d3.jpg", "Vista 3/4 esquerda")],
+          [("Medidas", "80 × 210 × 42 cm (rodapé 86 × 58)"), ("Capacidade", "36 garrafas · 3 níveis × 4 frentes × 3"),
+           ("Estrutura", "MDF 18 mm laqueado creme e oliva"), ("Luz", "LED neon no contorno + lightbox no nicho"),
+           ("Comunicação", "impressão UV no painel e laterais"), ("Faca especial", "pêssego, toranja e pepino em PS 3 mm"),
+           ("Preço", "porta-preço em cada faixa de sabor"), ("Operação", "QR de receita (adulto) + etiqueta ID")])
+tela_peca("bot_p02", "P02", "Ilha Garrafa Botânica", "Hero · cluster A",
+          "Uma garrafa gigante de 2,1 m, dupla face, que se vê de qualquer ponto do corredor. Cada coluna é um sabor, com fundo retroiluminado que deixa a vodca brilhar.",
+          "p02_hero.jpg", [("p02_d1.jpg", "Colunas por sabor"), ("p02_d2.jpg", "Verso da ilha"), ("p02_d3.jpg", "Coroa de jardim no gargalo")],
+          [("Medidas", "110 × 212 × 60 cm (plinto 132 × 78)"), ("Capacidade", "108 garrafas · 54 por face"),
+           ("Estrutura", "MDF 25 mm + laterais em PS calandrado"), ("Luz", "lightbox branco quente no miolo"),
+           ("Comunicação", "rótulo gigante e tampa com medalhão"), ("Faca especial", "4 facas nas pontas do plinto"),
+           ("Sabores", "colunas rosa, verde e pêssego"), ("Operação", "porta-preço nas 18 faixas")], "alt")
+tela_peca("bot_p03", "P03", "Display de chão em papelão", "Support · cluster B",
+          "O mais barato do enxoval e o mais florido: testeira em arco botânico com faca especial e laterais cujo contorno é feito de folhas e frutas.",
+          "p03_hero.jpg", [("p03_d1.jpg", "Testeira em arco botânico"), ("p03_d2.jpg", "Bandejas por sabor")],
+          [("Medidas", "50 × 186 × 27 cm (com a testeira)"), ("Capacidade", "36 garrafas · 3 bandejas × 6 × 2"),
+           ("Material", "papelão ondulado BC + polionda 4 mm na testeira"), ("Montagem", "encaixe, base com pezinhos"),
+           ("Faca especial", "testeira e laterais"), ("Sabores", "uma bandeja por sabor, aba na cor")])
+tela_peca("bot_p04", "P04", "Balcão Portal Botânico", "Support · cluster C",
+          "Para o caixa de adegas e lojas especializadas: as três garrafas sob um arco de jardim, com a receita do spritz para levar.",
+          "p04_hero.jpg", [("p04_d1.jpg", "Porta-receitas com QR"), ("p04_d2.jpg", "Vista frontal")],
+          [("Medidas", "46 × 54 × 22 cm"), ("Capacidade", "3 garrafas (1 por sabor)"),
+           ("Material", "papelão rígido impresso + acrílico"), ("Receita", "bloco destacável com QR (adulto)")], "alt")
+tela_peca("bot_p05", "P05", "Kit Gôndola Botânica", "Scale · cluster C",
+          "O jardim chega à gôndola comum: testeira de jardim vertical, réguas com borda de folhas, stopper dupla face, wobbler e colarinho com QR.",
+          "p05_hero.jpg", [("p05_d1.jpg", "Testeira jardim"), ("p05_d2.jpg", "Stopper dupla face"), ("p05_d3.jpg", "Wobbler e colarinho")],
+          [("Módulo", "gôndola de 100 cm, bloco de 3 prateleiras"), ("Réguas", "PS 1 mm com faca de folhas, cor por sabor"),
+           ("Stopper", "PS dupla face, lado reto fixa na gôndola"), ("Wobbler", "Ø 15 cm em haste PET"),
+           ("Colarinho", "cartão com QR da receita"), ("Testeira", "jardim artificial + placa creme")])
+
+# produto e verificação
+salvar("bot_produto", f'''
+<section id="bot_produto" class="cu">
+<div class="head">
+<p class="eb">Criação · produto e planograma</p>
+<h2 class="t">Cada peça nasce da <i>garrafa real</i></h2>
+</div>
+<div class="row" style="gap:48px; align-items:flex-start;">
+{img("garrafas.jpg", "width:720px; height:600px; object-fit:contain; background:#F5F1E7;", "Garrafas 700 ml modeladas com o rótulo real", "rise", 0)}
+<div class="col" style="flex:1; gap:16px;">
+<p class="it rise" style="--i:1;"><b>Garrafa 700 ml</b> — modelada a partir da foto oficial: Ø 6,95 × 32 cm, rótulo, faixa e tampa nas posições reais (medidas a confirmar com o produto em mãos).</p>
+<p class="it rise" style="--i:2;"><b>Planograma por bloco</b> — um sabor por nível ou coluna, nunca intercalado: Grapefruit & Rose na altura dos olhos.</p>
+<p class="it rise" style="--i:3;"><b>Verificação automática</b> — 0 colisões entre garrafas e estrutura e 0 garrafas sem apoio em todas as peças.</p>
+<p class="it rise" style="--i:4;"><b>Comunicação responsável</b> — “Aprecie com moderação” e venda proibida a menores em todas as peças; QR só com conteúdo de receita para adultos.</p>
+<p class="it rise" style="--i:5;"><b>Próximo passo</b> — aprovação dos 3D → executivo para cotação → protótipo.</p>
+</div>
+</div>
+{FOOT}
+</section>''')
+print("telas do capítulo Botanical geradas")
