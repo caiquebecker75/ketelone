@@ -15,8 +15,9 @@ def salvar(sid, html):
     (S / f"{sid}.html").write_text(html.strip() + "\n", encoding="utf-8")
 
 
-def img(nome, estilo, alt, cls="rise", i=0):
-    return f'<img class="{cls}" src="{IMG}{nome}" alt="{alt}" style="--i:{i}; display:block; object-fit:cover; border-radius:20px; {estilo}">'
+def img(nome, estilo, alt, cls="rise", i=0, grupo=None):
+    z = f' data-zoom="{IMG}zoom/{nome}"' + (f' data-grupo="{grupo}"' if grupo else '')
+    return f'<img class="{cls}" src="{IMG}{nome}"{z} alt="{alt}" style="--i:{i}; display:block; object-fit:cover; border-radius:20px; {estilo}">'
 
 
 TELAS = []
@@ -60,14 +61,14 @@ salvar("bot_linguagem", f'''
 </section>''')
 
 # 3 · enxoval por cluster
-PEC = [("P01", "Display Garrafa-Jardim", "A · Estratégico", "MDF laqueado, LED neon, lightbox, jardim e facas em PS", "p01_capa.jpg"),
-       ("P02", "Ilha Garrafa Botânica", "A · Estratégico", "Ilha dupla face, 3 colunas por sabor, PS calandrado", "p02_capa.jpg"),
-       ("P03", "Display de chão em papelão", "B · Intermediário", "Papelão/polionda impresso, testeira em arco botânico", "p03_capa.jpg"),
-       ("P04", "Balcão Portal Botânico", "C · Compacto", "Papelão rígido, 3 garrafas, porta-receitas com QR", "p04_capa.jpg"),
-       ("P05", "Kit Gôndola Botânica", "C · Compacto", "Testeira jardim, réguas em faca, stopper, wobbler, colarinho", "p05_capa.jpg")]
+PEC = [("P01", "Display Garrafa", "A · Estratégico", "Ilha dupla face: metalon + PS, aramado e LED na borda", "p01_capa.jpg"),
+       ("P02", "Display Garrafa maior", "A · Estratégico", "Garrafa de 5 frentes + coluna com os drinks de cada sabor", "p02_capa.jpg"),
+       ("P03", "Display de chão em polionda", "B · Intermediário", "Polionda reforçada, logo na coroa floral em faca", "p03_capa.jpg"),
+       ("P04", "Glorifier de balcão", "C · Compacto", "PS calandrado, discos de luz e camadas botânicas", "p04_capa.jpg"),
+       ("P05", "Kit gôndola", "C · Compacto", "Faixa com marca e frase + stoppers garrafa-herói", "p05_capa.jpg")]
 cards = "".join(
     f'<div class="card rise" style="--i:{k}; flex:1; padding:0; overflow:hidden; gap:0;">'
-    f'{img(f, "width:100%; height:470px; border-radius:0; object-fit:contain; background:#EDE7D8;", n)}'
+    f'{img(f, "width:100%; height:470px; border-radius:0; object-fit:cover;", n, grupo="enxoval")}'
     f'<div style="padding:20px 22px; display:flex; flex-direction:column; gap:6px;"><p class="lbl" style="font-size:18px;">{c} · {cl}</p>'
     f'<p class="ct" style="font-family:\'Instrument Serif\',serif; font-size:34px; line-height:1.05; color:#23221A;">{n}</p><p class="tx" style="font-size:19px; line-height:1.35;">{m}</p></div></div>'
     for k, (c, n, cl, m, f) in enumerate(PEC))
@@ -83,11 +84,11 @@ salvar("bot_enxoval", f'''
 
 
 def tela_peca(sid, cod, nome, cluster, frase, hero, dets, specs, fundo=""):
-    det = "".join(img(d, "width:100%; height:250px;", alt, "rise", k + 2) for k, (d, alt) in enumerate(dets))
+    det = "".join(img(d, "width:100%; height:300px;", alt, "rise", k + 2, grupo=cod.lower()) for k, (d, alt) in enumerate(dets))
     sp = "".join(f'<p class="it"><b>{a}</b> — {b}</p>' for a, b in specs)
     salvar(sid, f'''
 <section id="{sid}" class="{fundo}">
-{img(hero, "position:absolute; left:0; top:0; width:760px; height:1080px; border-radius:0; object-fit:contain;", nome, "fade", 0)}
+{img(hero, "position:absolute; left:0; top:0; width:760px; height:1080px; border-radius:0; object-fit:cover;", nome, "fade", 0, grupo=cod.lower())}
 <div class="col" style="position:absolute; left:830px; top:96px; width:960px; gap:18px;">
 <p class="eb">{cod} · {cluster}</p>
 <h2 class="t" style="font-size:66px;">{nome}</h2>
@@ -99,37 +100,37 @@ def tela_peca(sid, cod, nome, cluster, frase, hero, dets, specs, fundo=""):
 </section>''')
 
 
-tela_peca("bot_p01", "P01", "Display Garrafa-Jardim", "Hero · cluster A",
-          "A garrafa vira vitrine: a silhueta real da Ketel One é recortada no painel, contornada por LED neon e abastecida por sabor. O jardim brota do ombro da garrafa.",
-          "p01_hero.jpg", [("p01_d1.jpg", "Janela-garrafa com prateleiras por sabor"), ("p01_d2.jpg", "Tampa em relevo e contorno com LED neon"), ("p01_d3.jpg", "Vista 3/4 esquerda")],
-          [("Medidas", "80 × 210 × 42 cm (rodapé 86 × 58)"), ("Capacidade", "36 garrafas · 3 níveis × 4 frentes × 3"),
-           ("Estrutura", "MDF 18 mm laqueado creme e oliva"), ("Luz", "LED neon no contorno + lightbox no nicho"),
-           ("Comunicação", "impressão UV no painel e laterais"), ("Faca especial", "pêssego, toranja e pepino em PS 3 mm"),
-           ("Preço", "porta-preço em cada faixa de sabor"), ("Operação", "QR de receita (adulto) + etiqueta ID")])
-tela_peca("bot_p02", "P02", "Ilha Garrafa Botânica", "Hero · cluster A",
-          "Uma garrafa gigante de 2,1 m, dupla face, que se vê de qualquer ponto do corredor. Cada coluna é um sabor, com fundo retroiluminado que deixa a vodca brilhar.",
-          "p02_hero.jpg", [("p02_d1.jpg", "Colunas por sabor"), ("p02_d2.jpg", "Verso da ilha"), ("p02_d3.jpg", "Coroa de jardim no gargalo")],
-          [("Medidas", "110 × 212 × 60 cm (plinto 132 × 78)"), ("Capacidade", "108 garrafas · 54 por face"),
-           ("Estrutura", "MDF 25 mm + laterais em PS calandrado"), ("Luz", "lightbox branco quente no miolo"),
-           ("Comunicação", "rótulo gigante e tampa com medalhão"), ("Faca especial", "4 facas nas pontas do plinto"),
-           ("Sabores", "colunas rosa, verde e pêssego"), ("Operação", "porta-preço nas 18 faixas")], "alt")
-tela_peca("bot_p03", "P03", "Display de chão em papelão", "Support · cluster B",
-          "O mais barato do enxoval e o mais florido: testeira em arco botânico com faca especial e laterais cujo contorno é feito de folhas e frutas.",
-          "p03_hero.jpg", [("p03_d1.jpg", "Testeira em arco botânico"), ("p03_d2.jpg", "Bandejas por sabor")],
-          [("Medidas", "50 × 186 × 27 cm (com a testeira)"), ("Capacidade", "36 garrafas · 3 bandejas × 6 × 2"),
-           ("Material", "papelão ondulado BC + polionda 4 mm na testeira"), ("Montagem", "encaixe, base com pezinhos"),
-           ("Faca especial", "testeira e laterais"), ("Sabores", "uma bandeja por sabor, aba na cor")])
-tela_peca("bot_p04", "P04", "Balcão Portal Botânico", "Support · cluster C",
-          "Para o caixa de adegas e lojas especializadas: as três garrafas sob um arco de jardim, com a receita do spritz para levar.",
-          "p04_hero.jpg", [("p04_d1.jpg", "Porta-receitas com QR"), ("p04_d2.jpg", "Vista frontal")],
-          [("Medidas", "46 × 54 × 22 cm"), ("Capacidade", "3 garrafas (1 por sabor)"),
-           ("Material", "papelão rígido impresso + acrílico"), ("Receita", "bloco destacável com QR (adulto)")], "alt")
-tela_peca("bot_p05", "P05", "Kit Gôndola Botânica", "Scale · cluster C",
-          "O jardim chega à gôndola comum: testeira de jardim vertical, réguas com borda de folhas, stopper dupla face, wobbler e colarinho com QR.",
-          "p05_hero.jpg", [("p05_d1.jpg", "Testeira jardim"), ("p05_d2.jpg", "Stopper dupla face"), ("p05_d3.jpg", "Wobbler e colarinho")],
-          [("Módulo", "gôndola de 100 cm, bloco de 3 prateleiras"), ("Réguas", "PS 1 mm com faca de folhas, cor por sabor"),
-           ("Stopper", "PS dupla face, lado reto fixa na gôndola"), ("Wobbler", "Ø 15 cm em haste PET"),
-           ("Colarinho", "cartão com QR da receita"), ("Testeira", "jardim artificial + placa creme")])
+tela_peca("bot_p01", "P01", "Display Garrafa", "Hero · cluster A",
+          "Ilha dupla face: a garrafa inteira vazada vira vitrine dos dois lados, as prateleiras aramadas atravessam o painel, o LED no meio da borda desenha a peça e o logo é letra-caixa em relevo.",
+          "p01_hero.jpg", [("p01_d1.jpg", "Verso: a mesma vitrine do outro lado"), ("p01_d2.jpg", "LED na borda e aramado na garrafa vazada")],
+          [("Medidas", "55,5 × 223 × 46 cm"), ("Capacidade", "48 garrafas · 3 níveis × 4 frentes × 2 faces"),
+           ("Estrutura", "metalon + PS 3 mm, 11 cm"), ("Prateleiras", "aramado epóxi oliva com aba e porta-preço"),
+           ("Luz", "fita de LED no meio da borda"),
+           ("Base", "frase, jardim e guirlanda em faca"), ("Comunicação", "UV com trepadeiras botânicas")])
+tela_peca("bot_p02", "P02", "Display Garrafa · versão maior", "Hero · cluster A",
+          "O mesmo racional, maior: a garrafa à direita com 5 frentes e, ao lado, uma coluna que apresenta os três sabores, cada um com o seu spritz.",
+          "p02_hero.jpg", [("p02_d1.jpg", "Verso espelhado: a coluna troca de lado"), ("p02_d2.jpg", "Coluna dos sabores com drink e descrição")],
+          [("Medidas", "109 × 223 × 46 cm"), ("Capacidade", "60 garrafas · 3 níveis × 5 frentes × 2 faces"),
+           ("Estrutura", "metalon + PS, igual ao P01"), ("Comunicação", "drinks dos 3 sabores + descrição de cada um"),
+           ("Luz", "fita de LED no meio da borda"), ("Base", "frase, jardim e guirlanda em faca")], "alt")
+tela_peca("bot_p03", "P03", "Display de chão em polionda", "Support · cluster B",
+          "O mais barato e o mais florido: o logo livre dentro da coroa floral em faca especial, a frase na base e uma bandeja por sabor.",
+          "p03_hero.jpg", [("p03_d1.jpg", "Vista 3/4 direita"), ("p03_d2.jpg", "Coroa floral com o logo")],
+          [("Medidas", "50 × 166 × 27 cm (testeira 62 cm)"), ("Capacidade", "36 garrafas · 3 bandejas × 6 × 2"),
+           ("Material", "polionda 4 mm reforçada (bandeja dupla, base em colmeia)"), ("Segurança", "barreira de PET cristal em cada bandeja"),
+           ("Montagem", "encaixe + rebites plásticos"), ("Faca especial", "testeira e laterais de folhas")])
+tela_peca("bot_p04", "P04", "Glorifier de balcão", "Support · cluster C",
+          "No racional do glorifier do Camila Cocktail, adaptado: uma chapa de PS calandrada que é base e fundo, as três garrafas sobre discos de luz e uma coroa botânica em faca com o logo.",
+          "p04_hero.jpg", [("p04_d1.jpg", "Vista frontal"), ("p04_d2.jpg", "Discos de luz sob cada garrafa e camadas botânicas")],
+          [("Medidas", "54 × 73 × 24 cm (coroa com 58 cm)"), ("Capacidade", "3 garrafas (1 por sabor)"),
+           ("Estrutura", "PS 3 mm calandrado + laterais"), ("Luz", "discos de acrílico leitoso com LED e aro dourado"),
+           ("Faca especial", "coroa botânica + flores e frutas em camadas"), ("Frase", "na frente da base")], "alt")
+tela_peca("bot_p05", "P05", "Kit gôndola · faixa + stoppers", "Scale · cluster C",
+          "No formato do Cepera: uma faixa alta no bloco com a marca e a frase no centro e, nas pontas, stoppers-medalhão com a garrafa-herói de cada sabor.",
+          "p05_hero.jpg", [("p05_d1.jpg", "Vista frontal do bloco"), ("p05_d2.jpg", "Stopper garrafa-herói (dupla face)")],
+          [("Módulo", "gôndola de 100 cm, bloco de 3 prateleiras"), ("Faixa", "100 × 14 cm em PS, na prateleira do meio"),
+           ("Stoppers", "31 × 41 cm em PS 3 mm, dupla face com verso desespelhado"), ("Fixação", "garra de PET na faixa"),
+           ("Réguas", "uma cor por sabor nas outras prateleiras"), ("Produtos", "Grapefruit & Rose e Peach & Orange Blossom nos stoppers")])
 
 # produto e verificação
 salvar("bot_produto", f'''

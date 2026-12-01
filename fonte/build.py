@@ -74,6 +74,7 @@ pagina = f"""<!doctype html>
 {chr(10).join(telas)}
 </main>
 <script src="assets/js/app.js"></script>
+<script src="assets/js/zoom.js"></script>
 </body>
 </html>
 """
