@@ -72,21 +72,21 @@
 
   /* clique: metade direita avança, esquerda volta */
   stage.addEventListener('click', function (e) {
-    if (cel() || e.target.closest('a')) return;
+    if (cel() || e.target.closest('a, button, model-viewer, .qrbox')) return;
     ir(e.clientX > window.innerWidth / 2 ? cur + 1 : cur - 1);
   });
 
   /* roda do mouse, com trava */
   var trava = 0;
   window.addEventListener('wheel', function (e) {
-    if (cel() || !sum.hidden || Math.abs(e.deltaY) < 20) return;
+    if (cel() || !sum.hidden || Math.abs(e.deltaY) < 20 || (e.target.closest && e.target.closest('model-viewer'))) return;
     var t = Date.now(); if (t - trava < 700) return; trava = t;
     ir(e.deltaY > 0 ? cur + 1 : cur - 1);
   }, { passive: true });
 
   /* deslize no toque (paisagem) */
   var x0 = null;
-  window.addEventListener('touchstart', function (e) { x0 = e.touches[0].clientX; }, { passive: true });
+  window.addEventListener('touchstart', function (e) { x0 = (e.target.closest && e.target.closest('model-viewer')) ? null : e.touches[0].clientX; }, { passive: true });
   window.addEventListener('touchend', function (e) {
     if (x0 === null || cel()) return;
     var dx = e.changedTouches[0].clientX - x0; x0 = null;
