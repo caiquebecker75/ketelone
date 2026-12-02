@@ -351,14 +351,14 @@ for cpt, cen, tpt, ten, src in telas:
     secoes.append(src.strip().replace('<section class="', f'<section {a} class="slide ', 1))
 
 pagina = f'''<!doctype html>
-<html lang="en" data-lang="en">
+<html lang="pt-BR" data-lang="pt">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="author" content="75LAB">
 <meta name="robots" content="noindex">
-<title>Ketel One Botanical × 75LAB · A trade system, built unasked</title>
-<meta name="description" content="Ketel One Botanical: a self-initiated point of sale system in 10 screens, English and Portuguese, with engineering and augmented reality.">
+<title>Ketel One Botanical × 75LAB · Um sistema de trade por iniciativa própria</title>
+<meta name="description" content="Ketel One Botanical: sistema de PDV por iniciativa própria em 10 telas, português e inglês, com engenharia e realidade aumentada.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Instrument+Sans:wght@400;500;600;700&display=swap">
@@ -371,17 +371,17 @@ pagina = f'''<!doctype html>
 </head>
 <body>
 <div id="barra" aria-hidden="true"><div id="prog"></div></div>
-<nav id="ctl" aria-label="Navigation">
+<nav id="ctl" aria-label="Navegação">
   <span class="marca">Ketel One <i>×</i> <span class="logo75" role="img" aria-label="75LAB"></span></span>
-  <button id="lang" aria-label="Language / Idioma"><span data-l="en">EN</span><span data-l="pt">PT</span></button>
-  <button id="ant" aria-label="Previous screen">‹</button>
+  <button id="lang" aria-label="Idioma / Language"><span data-l="pt">PT</span><span data-l="en">EN</span></button>
+  <button id="ant" aria-label="Tela anterior">‹</button>
   <span id="num">1 / 10</span>
-  <button id="prox" aria-label="Next screen">›</button>
-  <button id="abrir" aria-label="Contents (key M)">{T('Sumário', 'Contents')}</button>
+  <button id="prox" aria-label="Próxima tela">›</button>
+  <button id="abrir" aria-label="Sumário (tecla M)">{T('Sumário', 'Contents')}</button>
 </nav>
 <div id="sumario" hidden>
   <div class="sum-in">
-    <div class="sum-top"><p>{T('Sumário', 'Contents')}</p><button id="fechar" aria-label="Close">{T('Fechar', 'Close')} ✕</button></div>
+    <div class="sum-top"><p>{T('Sumário', 'Contents')}</p><button id="fechar" aria-label="Fechar">{T('Fechar', 'Close')} ✕</button></div>
     <div id="lista"></div>
   </div>
 </div>
